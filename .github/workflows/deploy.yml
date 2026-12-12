@@ -1,0 +1,33 @@
+# Deploys to the EC2 server on every push to main.
+# Repo secrets needed (Settings > Secrets and variables > Actions):
+#   EC2_HOST     e.g. 52.74.250.83
+#   EC2_SSH_KEY  full contents of the .pem file
+name: Deploy to EC2
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull, install, restart on the server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -e
+            cd ~/whatsapp-ai-demo
+            git fetch --all
+            git reset --hard origin/main
+            npm ci --omit=dev
+            pm2 restart lumen --update-env || pm2 start src/server.js --name lumen
+            pm2 save
+            sleep 2
+            curl -fsS localhost:3000/health
