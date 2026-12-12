@@ -23,7 +23,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             set -e
-            cd ~/whatsapp-ai-demo
+            cd ~/WhatsApp-AI-Assistant
             git fetch --all
             git reset --hard origin/main
             npm ci --omit=dev
