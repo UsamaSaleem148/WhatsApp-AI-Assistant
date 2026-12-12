@@ -1,0 +1,22 @@
+{
+  "name": "whatsapp-ai-assistant",
+  "version": "1.0.0",
+  "description": "WhatsApp AI assistant: Cloud API webhook + RAG over business docs + human handoff + booking, by Muhammad Usama Saleem",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "simulate": "node scripts/simulate.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@google/genai": "^3.9.0",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3"
+  }
+}
